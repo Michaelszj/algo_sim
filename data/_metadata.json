@@ -1,0 +1,42 @@
+{
+  "AAPL": {
+    "last_download": "2025-09-13T19:07:49.968935",
+    "data_source": "yfinance",
+    "frequency": "daily",
+    "start_date": "2020-01-01",
+    "end_date": "2024-12-31",
+    "rows": 1825,
+    "columns": [
+      "Open",
+      "High",
+      "Low",
+      "Close",
+      "Volume",
+      "Dividends",
+      "Stock Splits",
+      "ticker",
+      "data_source",
+      "download_time"
+    ]
+  },
+  "NVDA": {
+    "last_download": "2025-09-13T19:07:49.969194",
+    "data_source": "yfinance",
+    "frequency": "daily",
+    "start_date": "2020-01-01",
+    "end_date": "2024-12-31",
+    "rows": 1825,
+    "columns": [
+      "Open",
+      "High",
+      "Low",
+      "Close",
+      "Volume",
+      "Dividends",
+      "Stock Splits",
+      "ticker",
+      "data_source",
+      "download_time"
+    ]
+  }
+}
