@@ -1,0 +1,208 @@
+# 量化回测标的配置
+# 包含互联网/AI和半导体生态的ticker列表
+
+# 互联网与AI相关的"大公司与平台"样本集合
+internet_ai_platforms:
+  - ticker: NVDA
+    name: "NVIDIA Corporation"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "AI/GPU"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: MSFT
+    name: "Microsoft Corporation"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Cloud/Platform"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: GOOGL
+    name: "Alphabet Inc. Class A"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Search/Cloud"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: GOOG
+    name: "Alphabet Inc. Class C"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Search/Cloud"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: AMZN
+    name: "Amazon.com Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Consumer Discretionary"
+    category: "E-commerce/Cloud"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: META
+    name: "Meta Platforms Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Social Media/VR"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: ORCL
+    name: "Oracle Corporation"
+    market: "NYSE"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Database/Cloud"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: SNOW
+    name: "Snowflake Inc."
+    market: "NYSE"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Data Cloud"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: PLTR
+    name: "Palantir Technologies Inc."
+    market: "NYSE"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Data Analytics"
+    data_source: "yfinance"
+    special_permissions: false
+
+# 计算硬件与半导体生态
+semiconductor_hardware:
+  - ticker: NVDA
+    name: "NVIDIA Corporation"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "GPU/Semiconductor"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: AMD
+    name: "Advanced Micro Devices Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "CPU/GPU"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: INTC
+    name: "Intel Corporation"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "CPU/Semiconductor"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: TSM
+    name: "Taiwan Semiconductor Manufacturing"
+    market: "NYSE"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Semiconductor Foundry"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: AVGO
+    name: "Broadcom Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Semiconductor/Networking"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: ASML
+    name: "ASML Holding N.V."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Semiconductor Equipment"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: AMAT
+    name: "Applied Materials Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Semiconductor Equipment"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: QCOM
+    name: "QUALCOMM Incorporated"
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Wireless/Semiconductor"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: SMCI
+    name: "Super Micro Computer Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Server Hardware"
+    data_source: "yfinance"
+    special_permissions: false
+
+# 其他重要标的
+additional_tickers:
+  - ticker: AAPL
+    name: "Apple Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Technology"
+    category: "Consumer Electronics"
+    data_source: "yfinance"
+    special_permissions: false
+    
+  - ticker: TSLA
+    name: "Tesla Inc."
+    market: "NASDAQ"
+    timezone: "America/New_York"
+    sector: "Consumer Discretionary"
+    category: "Electric Vehicles"
+    data_source: "yfinance"
+    special_permissions: false
+
+# 数据源配置
+data_sources:
+  yfinance:
+    description: "免费的历史数据源，支持日线和短期分钟数据"
+    limitations: "分钟数据有7天限制，tick数据不可用"
+    rate_limit: "建议并发度不超过5"
+    
+  premium_sources:
+    description: "付费数据源，支持长期分钟和tick数据"
+    examples: ["Bloomberg", "Refinitiv", "Alpha Vantage Pro"]
+    note: "需要额外配置API密钥和权限"
+
+# 回测配置
+backtest_config:
+  default_initial_capital: 100000
+  default_commission: 0.001  # 0.1%
+  default_slippage: 0.0005   # 0.05%
+  max_positions: 10
+  risk_free_rate: 0.02  # 2% annual

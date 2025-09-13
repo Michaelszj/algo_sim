@@ -1,0 +1,221 @@
+# 批量回测配置文件
+# 支持多策略、多参数组合的批量回测
+
+# 全局配置
+global_config:
+  data_dir: "data/daily"
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  initial_capital: 100000
+  commission: 0.001
+  slippage: 0.0005
+  max_positions: 10
+  risk_free_rate: 0.02
+  max_parallel_jobs: 4  # 最大并行任务数
+
+# 策略配置列表
+strategies:
+  # 移动平均策略 - 不同参数组合
+  - name: "moving_average_20_50"
+    file: "strategies/strategy_moving_average.py"
+    params:
+      short_window: 20
+      long_window: 50
+    description: "移动平均策略 20/50"
+    
+  - name: "moving_average_10_30"
+    file: "strategies/strategy_moving_average.py"
+    params:
+      short_window: 10
+      long_window: 30
+    description: "移动平均策略 10/30"
+    
+  - name: "moving_average_5_20"
+    file: "strategies/strategy_moving_average.py"
+    params:
+      short_window: 5
+      long_window: 20
+    description: "移动平均策略 5/20"
+  
+  # 均值回归策略 - 不同参数组合
+  - name: "mean_reversion_20_2"
+    file: "strategies/strategy_mean_reversion.py"
+    params:
+      lookback_window: 20
+      entry_threshold: 2.0
+      exit_threshold: 0.5
+    description: "均值回归策略 20天回望 2倍标准差"
+    
+  - name: "mean_reversion_20_1.5"
+    file: "strategies/strategy_mean_reversion.py"
+    params:
+      lookback_window: 20
+      entry_threshold: 1.5
+      exit_threshold: 0.5
+    description: "均值回归策略 20天回望 1.5倍标准差"
+    
+  - name: "mean_reversion_30_2"
+    file: "strategies/strategy_mean_reversion.py"
+    params:
+      lookback_window: 30
+      entry_threshold: 2.0
+      exit_threshold: 0.5
+    description: "均值回归策略 30天回望 2倍标准差"
+
+# 参数扫描配置
+parameter_scans:
+  # 移动平均策略参数扫描
+  moving_average_scan:
+    base_strategy: "strategies/strategy_moving_average.py"
+    parameters:
+      short_window: [5, 10, 15, 20, 25]
+      long_window: [30, 40, 50, 60, 70]
+    constraints:
+      - "long_window > short_window"  # 长期窗口必须大于短期窗口
+    description: "移动平均策略参数扫描"
+  
+  # 均值回归策略参数扫描
+  mean_reversion_scan:
+    base_strategy: "strategies/strategy_mean_reversion.py"
+    parameters:
+      lookback_window: [10, 15, 20, 25, 30]
+      entry_threshold: [1.0, 1.5, 2.0, 2.5, 3.0]
+      exit_threshold: [0.3, 0.5, 0.7]
+    constraints:
+      - "entry_threshold > exit_threshold"  # 入场阈值必须大于出场阈值
+    description: "均值回归策略参数扫描"
+
+# 数据集配置
+datasets:
+  # 互联网AI平台股票
+  internet_ai:
+    tickers: ["NVDA", "MSFT", "GOOGL", "AMZN", "META", "ORCL", "SNOW", "PLTR"]
+    description: "互联网与AI平台股票"
+    
+  # 半导体硬件股票
+  semiconductor:
+    tickers: ["NVDA", "AMD", "INTC", "TSM", "AVGO", "ASML", "AMAT", "QCOM", "SMCI"]
+    description: "半导体与硬件股票"
+    
+  # 混合组合
+  mixed:
+    tickers: ["AAPL", "NVDA", "MSFT", "GOOGL", "AMZN", "TSLA"]
+    description: "混合股票组合"
+    
+  # 单股票测试
+  single_stocks:
+    tickers: ["AAPL", "NVDA", "MSFT"]
+    description: "单股票测试"
+
+# 时间范围配置
+time_ranges:
+  # 完整历史
+  full_history:
+    start_date: "2020-01-01"
+    end_date: "2024-12-31"
+    description: "完整历史数据"
+    
+  # 最近2年
+  recent_2y:
+    start_date: "2022-01-01"
+    end_date: "2024-12-31"
+    description: "最近2年数据"
+    
+  # 最近1年
+  recent_1y:
+    start_date: "2023-01-01"
+    end_date: "2024-12-31"
+    description: "最近1年数据"
+    
+  # 牛市期间
+  bull_market:
+    start_date: "2020-03-01"
+    end_date: "2021-12-31"
+    description: "牛市期间"
+    
+  # 熊市期间
+  bear_market:
+    start_date: "2022-01-01"
+    end_date: "2022-12-31"
+    description: "熊市期间"
+
+# 批量任务配置
+batch_jobs:
+  # 基础策略对比
+  - name: "basic_strategy_comparison"
+    strategies: ["moving_average_20_50", "mean_reversion_20_2"]
+    datasets: ["mixed"]
+    time_ranges: ["recent_2y"]
+    description: "基础策略对比"
+    
+  # 参数优化
+  - name: "parameter_optimization"
+    parameter_scans: ["moving_average_scan"]
+    datasets: ["internet_ai"]
+    time_ranges: ["full_history"]
+    description: "移动平均策略参数优化"
+    
+  # 多市场测试
+  - name: "multi_market_test"
+    strategies: ["moving_average_20_50", "mean_reversion_20_2"]
+    datasets: ["internet_ai", "semiconductor"]
+    time_ranges: ["recent_2y"]
+    description: "多市场测试"
+    
+  # 单股票深度测试
+  - name: "single_stock_deep_test"
+    strategies: ["moving_average_10_30", "moving_average_20_50", "mean_reversion_20_2"]
+    datasets: ["single_stocks"]
+    time_ranges: ["full_history", "recent_2y", "recent_1y"]
+    description: "单股票深度测试"
+    
+  # 市场环境测试
+  - name: "market_environment_test"
+    strategies: ["moving_average_20_50", "mean_reversion_20_2"]
+    datasets: ["mixed"]
+    time_ranges: ["bull_market", "bear_market"]
+    description: "不同市场环境测试"
+
+# 输出配置
+output_config:
+  base_dir: "results/batch"
+  save_individual_reports: true
+  generate_summary_report: true
+  save_trade_details: true
+  save_performance_metrics: true
+  plot_performance_charts: true
+  
+  # 报告格式
+  report_formats: ["html", "json", "csv"]
+  
+  # 图表配置
+  charts:
+    - type: "equity_curve"
+      title: "净值曲线"
+    - type: "drawdown"
+      title: "回撤曲线"
+    - type: "monthly_returns"
+      title: "月度收益"
+    - type: "trade_distribution"
+      title: "交易分布"
+
+# 执行配置
+execution_config:
+  # 并行执行
+  parallel_execution: true
+  max_parallel_jobs: 4
+  
+  # 资源限制
+  memory_limit: "8GB"
+  cpu_limit: 4
+  
+  # 超时设置
+  job_timeout: 3600  # 1小时
+  
+  # 错误处理
+  continue_on_error: true
+  max_failures: 10
+  
+  # 日志配置
+  log_level: "INFO"
+  save_detailed_logs: true
